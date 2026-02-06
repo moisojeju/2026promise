@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신청 완료 - 우리동네하백태권도</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f1e47 0%, #1e3a8a 100%);
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #fbbf24;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .info-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #fbbf24;
+        }
+
+        .info-box p {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #dc2626;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        .countdown {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">✅</div>
+        <h1>신청이 완료되었습니다!</h1>
+        <p>
+            무료 체험 신청이 성공적으로 접수되었습니다.<br>
+            입력하신 연락처로 빠른 시일 내에 연락드리겠습니다.
+        </p>
+
+        <div class="info-box">
+            <h3>📞 연락처 정보</h3>
+            <p><strong>전화:</strong> 010-3162-1570</p>
+            <p><strong>위치:</strong> 광주북구 하백로9 3층</p>
+            <p><strong>운영시간:</strong> 월-금 13:00-22:00 / 토 09:00-11:00</p>
+        </div>
+
+        <p style="font-size: 1rem;">
+            궁금하신 사항이 있으시면<br>
+            언제든지 전화주시기 바랍니다.
+        </p>
+
+        <a href="index.html" class="btn">홈으로 돌아가기</a>
+
+        <div class="countdown">
+            <p id="redirect-message">5초 후 자동으로 홈페이지로 이동합니다...</p>
+        </div>
+    </div>
+
+    <script>
+        // 5초 후 자동으로 홈페이지로 이동
+        let seconds = 5;
+        const redirectMessage = document.getElementById('redirect-message');
+
+        const countdown = setInterval(() => {
+            seconds--;
+            redirectMessage.textContent = `${seconds}초 후 자동으로 홈페이지로 이동합니다...`;
+
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                window.location.href = 'index.html';
+            }
+        }, 1000);
+
+        // 페이지 로드 애니메이션
+        document.body.style.opacity = '0';
+        window.addEventListener('load', () => {
+            document.body.style.transition = 'opacity 0.5s';
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
